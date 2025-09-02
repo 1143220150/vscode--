@@ -1,0 +1,88 @@
+{
+  "name": "bodong",
+  "displayName": "起个变量名(xlx版)",
+  "description": "一个智能的VS Code插件，可以将中文或其他语言的描述翻译成规范的英文变量名。",
+  "publisher": "bodong", 
+  "version": "0.0.1",
+  "icon": "images/applogo.png",
+  "engines": {
+    "vscode": "^1.8.0"
+  },
+  "categories": [
+    "Other",
+    "Snippets"
+  ],
+  "activationEvents": [],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "variable-namer.translateToVariable",
+        "title": "xlx-翻译为变量名"
+      },
+      {
+        "command": "variable-namer.openSettings",
+        "title": "xlx-翻译配置"
+      }
+    ],
+    "configuration": {
+      "title": "xlx-变量命名器",
+      "properties": {
+        "variableNamer.baiduAppId": {
+          "type": "string",
+          "default": "",
+          "description": "百度翻译API的APP ID"
+        },
+        "variableNamer.baiduSecretKey": {
+          "type": "string",
+          "default": "",
+          "description": "百度翻译API的密钥"
+        },
+        "variableNamer.defaultNamingStyle": {
+          "type": "string",
+          "enum": [
+            "camelCase",
+            "PascalCase",
+            "snake_case",
+            "kebab-case"
+          ],
+          "enumDescriptions": [
+            "驼峰命名法 (如: userName)",
+            "帕斯卡命名法 (如: UserName)",
+            "下划线命名法 (如: user_name)",
+            "短横线命名法 (如: user-name)"
+          ],
+          "default": "camelCase",
+          "description": "默认的变量命名风格"
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "when": "editorHasSelection",
+          "command": "variable-namer.translateToVariable",
+          "group": "7_modification"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "pretest": "npm run lint",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "@types/vscode": "^1.103.0",
+    "@vscode/test-cli": "^0.0.11",
+    "@vscode/test-electron": "^2.5.2",
+    "eslint": "^9.32.0"
+  },
+  "dependencies": {
+    "punycode": "^2.3.1",
+    "axios": "^1.6.0",
+    "md5": "^2.3.0"
+  }
+}
