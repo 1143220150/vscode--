@@ -1,9 +1,9 @@
 {
-  "name": "bodong",
+  "name": "xlx-variable-namer",
   "displayName": "起个变量名(xlx版)",
-  "description": "一个智能的VS Code插件，可以将中文或其他语言的描述翻译成规范的英文变量名。",
-  "publisher": "bodong", 
-  "version": "0.0.1",
+  "description": "A smart VS Code plug-in that translates Chinese or other language descriptions into canonical English variable names.",
+  "publisher": "bodong",
+  "version": "0.0.4",
   "icon": "images/applogo.png",
   "engines": {
     "vscode": "^1.8.0"
@@ -23,11 +23,31 @@
       {
         "command": "variable-namer.openSettings",
         "title": "xlx-翻译配置"
+      },
+      {
+        "command": "variable-namer.refreshConfig",
+        "title": "刷新配置",
+        "icon": "$(refresh)"
       }
     ],
     "configuration": {
       "title": "xlx-变量命名器",
       "properties": {
+        "variableNamer.translateEngine": {
+          "type": "string",
+          "enum": [
+            "baidu",
+            "youdao",
+            "tencent"
+          ],
+          "enumDescriptions": [
+            "百度翻译",
+            "有道翻译",
+            "腾讯翻译"
+          ],
+          "default": "baidu",
+          "description": "翻译引擎选择"
+        },
         "variableNamer.baiduAppId": {
           "type": "string",
           "default": "",
@@ -37,6 +57,26 @@
           "type": "string",
           "default": "",
           "description": "百度翻译API的密钥"
+        },
+        "variableNamer.youdaoAppId": {
+          "type": "string",
+          "default": "",
+          "description": "有道翻译API的APP ID"
+        },
+        "variableNamer.youdaoSecretKey": {
+          "type": "string",
+          "default": "",
+          "description": "有道翻译API的密钥"
+        },
+        "variableNamer.tencentSecretId": {
+          "type": "string",
+          "default": "",
+          "description": "腾讯翻译API的Secret ID"
+        },
+        "variableNamer.tencentSecretKey": {
+          "type": "string",
+          "default": "",
+          "description": "腾讯翻译API的Secret Key"
         },
         "variableNamer.defaultNamingStyle": {
           "type": "string",
@@ -57,12 +97,37 @@
         }
       }
     },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "variable-namer-activity-bar",
+          "title": "变量命名器",
+          "icon": "$(symbol-variable)"
+        }
+      ]
+    },
+    "views": {
+      "variable-namer-activity-bar": [
+        {
+          "id": "variable-namer-main",
+          "name": "主面板",
+          "type": "webview"
+        }
+      ]
+    },
     "menus": {
       "editor/context": [
         {
           "when": "editorHasSelection",
           "command": "variable-namer.translateToVariable",
           "group": "7_modification"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "variable-namer.refreshConfig",
+          "when": "view == variable-namer-main",
+          "group": "navigation"
         }
       ]
     }
@@ -81,8 +146,10 @@
     "eslint": "^9.32.0"
   },
   "dependencies": {
-    "punycode": "^2.3.1",
     "axios": "^1.6.0",
-    "md5": "^2.3.0"
+    "http-proxy-agent": "^7.0.0",
+    "https-proxy-agent": "^7.0.2",
+    "md5": "^2.3.0",
+    "punycode": "^2.3.1"
   }
 }
